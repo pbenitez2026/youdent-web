@@ -168,5 +168,33 @@
                                         }
                                     ],
                           "Count":  5
-                      }
+                      },
+    "finalNaturalSequence":  {
+                                 "output":  "public/media/consultorio-jornada.mp4",
+                                 "duration":  6.3,
+                                 "dimensions":  [
+                                                    720,
+                                                    900
+                                                ],
+                                 "audio":  false,
+                                 "sourceClips":  [
+                                                     {
+                                                         "path":  "PAUTA 1.1/3.MOV",
+                                                         "start":  2,
+                                                         "end":  4.2
+                                                     },
+                                                     {
+                                                         "path":  "REEL2/IMG_8116.MOV",
+                                                         "start":  1.5,
+                                                         "end":  3.3
+                                                     },
+                                                     {
+                                                         "path":  "REEL2/IMG_8039.MOV",
+                                                         "start":  3.1,
+                                                         "end":  5.4
+                                                     }
+                                                 ],
+                                 "editing":  "Original source footage, single H.264 encode, HLG to Rec709 SDR conversion, uniform crop and cuts; no generated frames",
+                                 "replaces":  "The acted welcome is no longer referenced, its files are retained"
+                             }
 }
