@@ -18,7 +18,16 @@ export const metadata: Metadata = {
   alternates: {canonical:"/"},
   openGraph: {type:"website",locale:"es_MX",url:"/",siteName:clinic.name,title:"YouDent | Especialistas en Del Valle Sur, CDMX",description:"Odontología integral, un equipo de especialistas y tecnología que puedes conocer. Del Valle Sur, CDMX.",images:[{url:"/og-youdent.png",width:1200,height:630,alt:"Equipo de YouDent en su consultorio de Del Valle Sur"}]},
   twitter: {card:"summary_large_image",title:"YouDent | Odontología integral en Del Valle Sur",images:["/og-youdent.png"]},
-  icons: {icon:[{url:"/brand/isotipo-oficial.svg",type:"image/svg+xml"}],apple:"/brand/apple-touch-icon.png"},
+  applicationName: clinic.name,
+  icons: {
+    icon: [
+      {url:"/favicon.ico?v=youdent-20261112",type:"image/x-icon",sizes:"16x16 32x32 48x48 64x64"},
+      {url:"/icons/favicon-32.png?v=youdent-20261112",type:"image/png",sizes:"32x32"},
+      {url:"/favicon.svg?v=youdent-20261112",type:"image/svg+xml",sizes:"any"},
+    ],
+    shortcut: "/favicon.ico?v=youdent-20261112",
+    apple: [{url:"/apple-touch-icon.png?v=youdent-20261112",type:"image/png",sizes:"180x180"}],
+  },
   robots: production ? {index:true,follow:true} : {index:false,follow:false},
 };
 
