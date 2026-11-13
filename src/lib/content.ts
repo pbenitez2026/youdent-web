@@ -13,8 +13,8 @@ export const treatments: Treatment[] = [
     description: "Evaluamos la alineación de tus dientes y cómo se relacionan al cerrar la boca. Con esos registros se plantea el tratamiento de ortodoncia indicado para tu caso.",
     expectation: "Una explicación de las opciones, las etapas y el seguimiento que requiere tu tratamiento.",
     specialist: "Dra. Christel Ramírez · Ortodoncia estética",
-    image: "/media/modelo-estudio.webp", alt: "Manos mostrando un modelo dental en un articulador en YouDent",
-    caption: "Modelos de estudio · Material de YouDent", cta: "Consultar ortodoncia",
+    image: "/media/clinica-ortodoncia.webp", alt: "Ilustración de un modelo con brackets y arcos de ortodoncia",
+    caption: "Ilustración digital de apoyo", cta: "Consultar ortodoncia",
   },
   {
     id: "endodoncia", name: "Endodoncia", category: "Conservación dental",
@@ -39,8 +39,8 @@ export const treatments: Treatment[] = [
     description: "La valoración periodontal se concentra en las encías y los tejidos de soporte. Los hallazgos permiten determinar qué atención y seguimiento necesitas.",
     expectation: "Una revisión de tus encías y una explicación del tratamiento, los cuidados y el seguimiento que correspondan.",
     specialist: "Dra. Sandra Camacho · Periodoncia e implantes",
-    image: "/media/especialista-2.webp", alt: "Dra. Sandra Camacho, del equipo de YouDent",
-    caption: "Dra. Sandra Camacho · Equipo YouDent", cta: "Consultar por mis encías",
+    image: "/media/clinica-periodoncia.webp", alt: "Ilustración digital sobre las encías y los tejidos de soporte",
+    caption: "Ilustración digital de apoyo", cta: "Consultar por mis encías",
   },
   {
     id: "cirugia", name: "Cirugía maxilofacial", category: "Valoración especializada",
@@ -48,8 +48,8 @@ export const treatments: Treatment[] = [
     description: "El especialista evalúa los problemas de la boca y los maxilares que pueden requerir atención quirúrgica. La indicación se decide con la exploración y los estudios pertinentes.",
     expectation: "Conocer la indicación, las alternativas y los cuidados de un procedimiento antes de tomar una decisión.",
     specialist: "Dr. Marco Maturano · Cirugía maxilofacial",
-    image: "/media/especialista-4.webp", alt: "Dr. Marco Maturano, del equipo de YouDent",
-    caption: "Dr. Marco Maturano · Equipo YouDent", cta: "Consultar cirugía maxilofacial",
+    image: "/media/clinica-cirugia.webp", alt: "Ilustración clínica de apoyo para cirugía maxilofacial",
+    caption: "Ilustración digital de apoyo", cta: "Consultar cirugía maxilofacial",
   },
   {
     id: "restauraciones", name: "Restauraciones estéticas", category: "Forma y función",
@@ -57,8 +57,8 @@ export const treatments: Treatment[] = [
     description: "Las restauraciones con resina permiten recuperar tejido perdido y atender necesidades de forma y función. Revisamos el diente y su contexto antes de elegir el tratamiento.",
     expectation: "Una explicación de los materiales, el alcance de la restauración y los cuidados de tu pieza.",
     specialist: "Dra. Perla Benítez · Odontología restauradora",
-    image: "/media/especialista-6.webp", alt: "Dra. Perla Benítez, del equipo de YouDent",
-    caption: "Dra. Perla Benítez · Equipo YouDent", cta: "Valorar una restauración",
+    image: "/media/clinica-restauraciones.webp", alt: "Ilustración digital del trabajo de restauración de una pieza anterior",
+    caption: "Ilustración digital de apoyo", cta: "Valorar una restauración",
   },
 ];
 
@@ -95,7 +95,36 @@ export const scannerSteps = [
 ];
 
 export const reviews = [
-  { name: "Alejandra Nava", quote: "Me explicaron muy bien todo lo que iban a hacerme." },
-  { name: "Ana Valentina López De Cea", quote: "Explica y responde dudas, lo cual da tranquilidad" },
-  { name: "Isaac García", quote: "Gran servicio e información clara" },
+  {
+    "name": "Rosalilia Vélez Varela",
+    "quote": "Excelente atención. Fui atendida con amabilidad y eficiencia; los precios son adecuados."
+  },
+  {
+    "name": "Albino Moreno",
+    "quote": "Súper profesional. Excelente doctora y persona. Horarios flexibles. Súper recomendable."
+  },
+  {
+    "name": "Alejandra Nava",
+    "quote": "El servicio es excelente. Me explicaron muy bien todo lo que iban a hacerme; la Dra. Perla es amable y cuidadosa."
+  },
+  {
+    "name": "Alejandrina Allard",
+    "quote": "La Dra. Perla es excelente dentista. Me explicó con claridad el tratamiento y el consultorio está impecable."
+  },
+  {
+    "name": "Janeth Avila Tapia",
+    "quote": "Excelente atención. La doctora es sumamente profesional y atenta."
+  },
+  {
+    "name": "Isaac García",
+    "quote": "Gran servicio e información clara y precisa sobre el tratamiento. Muy buena ubicación de la clínica."
+  },
+  {
+    "name": "Mariana Sada",
+    "quote": "Calidad en el servicio, excelente atención y trato, higiene y un consultorio agradable."
+  },
+  {
+    "name": "Ana Valentina López De Cea",
+    "quote": "Perla Benítez es una excelente dentista. Explica y responde dudas, lo cual da tranquilidad; su trabajo es muy prolijo."
+  }
 ];
