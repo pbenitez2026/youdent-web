@@ -1,12 +1,12 @@
 # YouDent · experiencia web 2026
 
-Rama de trabajo: `feat/youdent-web-experience-2026`. Vista previa local: `http://127.0.0.1:3127/`.
+Rama de trabajo: `feat/youdent-web-experience-2026`. Vista previa local: `http://127.0.0.1:3131/`.
 
 ## Recorrido implementado
 
 Hero aprobado → tratamientos explorables → primera consulta → registro digital → equipo → momentos reales del consultorio → casos clínicos voluntarios → experiencias de pacientes → ubicación → conversación por WhatsApp.
 
-El hero aprobado conserva su código, fotografías, secuencia automática de cinco especialistas y controles. El resto usa un campo cromático continuo, fotografía real integrada mediante bordes suaves, titulares con funciones diferentes y movimiento moderado. Las reseñas circulan lentamente, permiten navegación manual y se pausan al interactuar. El escáner se presenta como registro, modelo y explicación dentro de una misma escena por capas.
+El hero aprobado conserva sus fotografías, secuencia automática de cinco especialistas, máscaras, tiempos y controles. Su geometría de escritorio se recalibró con la última instrucción de escala. El resto usa un campo cromático continuo, fotografía real integrada mediante bordes suaves, titulares con funciones diferentes y movimiento moderado. Las reseñas circulan lentamente, permiten navegación manual y se pausan al interactuar. El escáner se presenta como registro, modelo y explicación dentro de una misma escena por capas.
 
 Las cuatro guías clínicas reutilizan las ilustraciones originales. Sus etapas combinan encuadre uniforme, indicadores, trazos y explicación; no son simulaciones biomecánicas ni predicciones de un tratamiento individual. Las imágenes intraorales se cargan solo al abrir voluntariamente los casos. La secuencia con aislamiento rosa está identificada como un segundo caso, distinto del comparador con aislamiento azul.
 
@@ -68,10 +68,27 @@ Se conservaron las proporciones del hero y el control manual de tratamientos, et
 
 Se sustituyó la recepción por `consultorio-jornada.mp4`: 6.3 segundos, 720 × 900, H.264 High, Rec.709 SDR y sin audio. Se montó desde tres originales, sin fotogramas generados: `PAUTA 1.1/3.MOV` (2.0–4.2 s), `REEL2/IMG_8116.MOV` (1.5–3.3 s) y `REEL2/IMG_8039.MOV` (3.1–5.4 s). La secuencia muestra conversación, preparación de magnificación y modelos de estudio; no se presenta como el registro continuo de una sola visita. La recepción anterior se conserva como archivo y no se referencia en la galería.
 
-En ubicación se retiró la fotografía y se dio protagonismo al mapa real de Google con carga diferida, sin máscaras sobre sus controles ni atribución. Los datos de llegada y atención reciben una jerarquía moderada, sin tarjetas nuevas ni cambios en la escala del resto del sitio.
+En ubicación se retiró la fotografía y se dio protagonismo al mapa real de Google con carga diferida, sin máscaras sobre sus controles ni atribución. Los datos de llegada y atención reciben una jerarquía moderada, sin tarjetas nuevas; la escala global se ajustó posteriormente de forma estructural.
 
-Esta revisión está en un checkout aislado dentro del área de trabajo permitida. Se conservan la historia y las dos etiquetas de respaldo originales. La vista previa es `http://127.0.0.1:3128/`. El repositorio original no recibió estos últimos ajustes: la revisión automática no pudo autorizar esa escritura por un límite de uso del servicio. No es un rechazo por inseguridad.
+La revisión completa está integrada en el repositorio original, en `feat/youdent-web-experience-2026`. La vista previa optimizada es `http://127.0.0.1:3131/`. La configuración de Next y las dependencias originales permanecen sin cambios.
 
-Lint, TypeScript y compilación optimizada correctos. El montaje nuevo pasó FFprobe y decodificación completa; se revisó su secuencia temporal mediante extracción de fotogramas. Las capturas anteriores se hicieron a escala 1× en escritorio y viewports de 320, 390, 820 y 1440 px. La comprobación visual automatizada de los últimos ajustes a 100% sigue pendiente: Chrome no pudo iniciar su proceso gráfico dentro del contexto restringido. No se desactivó su sandbox ni se modificaron políticas de Windows.
+## Recalibración final de escritorio
 
-El `turbopack.root` de este checkout tiene una modificación local exclusiva de validación para reutilizar las dependencias instaladas fuera de la carpeta temporal. Esa modificación no se incluye en el commit de la propuesta ni debe copiarse al repositorio original.
+Se comparó el diseño anterior con zoom **nativo de Chrome al 67%** (factor 2/3) contra la versión ajustada al **100%**, usando ventanas idénticas de 1366, 1440 y 1920 × 1000. Se utilizó un perfil temporal y `chrome.tabs.setZoom`; no se cambió el navegador personal ni se añadió zoom CSS al producto.
+
+La propuesta conserva la amplitud y las dimensiones de imagen de esa referencia, con textos de apoyo y controles más generosos para lectura y uso. Los contenedores de escritorio tienen un máximo de 960 px, el titular del hero llega a 64 px y su altura máxima es de 666.667 px. La navegación, los logos, las fotos, los videos, los titulares secundarios y los espacios verticales siguen la misma jerarquía compacta. Los CTA mantienen al menos 44 px en escritorio. La velocidad de las reseñas se ajusta a 16 px/s en escritorio para conservar su cadencia de lectura; móvil mantiene 22 px/s.
+
+Los ajustes se activan desde 1100 px. Las reglas móviles y de tablet existentes permanecen fuera de esta recalibración. No se aplica `zoom`, una transformación global, una reducción del font-size raíz ni un cambio del viewport del visitante.
+
+Verificaciones completadas:
+
+- Lint, TypeScript y build optimizado correctos en el repositorio original.
+- 20 composiciones del hero: los cinco especialistas a 1280 × 800, 1366 × 768, 1440 × 1000 y 1920 × 1080, con zoom nativo al 100%, sin colisiones entre contenido y controles.
+- Viewports de 320, 375, 390, 430, 820 y 1024 px, sin desbordamiento horizontal; CTA del hero de 52 px en móvil y sin activar la densidad de escritorio.
+- Reflujo correcto con zoom nativo al 200%: viewport CSS de 672 px, sin desbordamiento ni escalado CSS de la página.
+- Seis áreas de tratamiento, cuatro guías de tres etapas, comparador y segundo caso clínico, seis videos reales, navegación móvil, reseñas, WhatsApp, mapa diferido, movimiento reducido y alternativas sin JavaScript.
+- Sin errores de consola o recursos locales fallidos en las comprobaciones de interacción.
+
+Capturas A/B, medidas y visor de comparación: `.local-review/scale-67/comparacion-escala.html`. Son material de revisión privado, excluido del sitio y de Git. La nueva secuencia de 6.3 s conserva únicamente video real y pasó FFprobe y decodificación completa.
+
+Respaldo previo a esta recalibración: `checkpoint/antes-recalibracion-20261112` (`580adbe`). También se conserva el stash `respaldo-web-antes-integracion-escala-20261112`, además de las etiquetas del original y del hero aprobado. No se ha realizado push, publicación, modificación de `main` ni cambio de dominio.
