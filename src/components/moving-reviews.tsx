@@ -21,19 +21,22 @@ export function MovingReviews() {
     const original = group.current;
     if (!element || !original) return;
     let position = element.scrollLeft;
+    let speed = Number.parseFloat(getComputedStyle(element).getPropertyValue("--review-speed")) || 22;
+    const updateSpeed = () => { speed = Number.parseFloat(getComputedStyle(element).getPropertyValue("--review-speed")) || 22; };
+    window.addEventListener("resize", updateSpeed, { passive: true });
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; last = 0; });
     observer.observe(element);
     const animate = (time: number) => {
       if (visible && !document.hidden) {
         const delta = last ? Math.min(time - last, 48) : 0;
-        position += delta * .022;
+        position += delta * speed / 1000;
         if (position >= original.offsetWidth) position -= original.offsetWidth;
         element.scrollLeft = position;
       }
       last = time; frame = requestAnimationFrame(animate);
     };
     frame = requestAnimationFrame(animate);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", updateSpeed); };
   }, [paused, interacting, manualHold, reduced]);
   useEffect(() => () => { if (resume.current !== null) window.clearTimeout(resume.current); }, []);
   function readingPause() { setManualHold(true); if (resume.current !== null) window.clearTimeout(resume.current); resume.current = window.setTimeout(() => setManualHold(false), 4500); }

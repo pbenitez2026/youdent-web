@@ -4,6 +4,7 @@ import { Analytics } from "@/components/analytics";
 import { clinic } from "@/lib/clinic";
 import "./globals.css";
 import "./editorial.css";
+import "./desktop-scale.css";
 
 const sans = localFont({src:"./fonts/Manrope-latin.woff2",variable:"--font-manrope",weight:"200 800",display:"swap"});
 const editorial = localFont({src:"./fonts/Fraunces-Italic-latin.woff2",variable:"--font-fraunces",weight:"100 900",style:"italic",display:"swap",preload:false});
