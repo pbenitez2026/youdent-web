@@ -1,9 +1,10 @@
 export type PrivacyChoice = { analytics: boolean; attribution: boolean };
 export type PrivacySnapshot = PrivacyChoice & { decided: boolean; available: boolean };
-export type MeasurementPolicy = { enabled: boolean; noticeReady: boolean; noticeVersion: string; analyticsId: string };
+export type MeasurementPolicy = { enabled: boolean; noticeReady: boolean; analyticsReady: boolean; noticeVersion: string; analyticsId: string };
 type TagWindow = Window & { Element: typeof Element; dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 const consentKey = "youdent.privacy.v1", campaignKey = "youdent.campaign.v1";
 const retention = 30 * 24 * 60 * 60 * 1000;
+const preferenceRetention = 180 * 24 * 60 * 60 * 1000;
 const eventNames = new Set(["whatsapp_click", "maps_click", "reviews_click", "phone_click", "treatment_select"]);
 const placements = new Set(["hero", "navigation", "mobile_navigation", "floating", "first_visit", "technology", "team", "team_specialist", "treatment", "location", "closing", "hero_reputation", "reviews_score", "reviews_link", "map_route", "other"]);
 
@@ -52,7 +53,7 @@ export function createMeasurementController(windowObject: Window, policy: Measur
     if (campaign) save(campaignKey, campaign);
   }
   function loadAnalytics() {
-    if (!policy.enabled || !policy.noticeReady || !state.analytics || loaded) return;
+    if (!policy.enabled || !policy.noticeReady || !policy.analyticsReady || !state.analytics || loaded) return;
     loaded = true;
     Reflect.set(w, `ga-disable-${policy.analyticsId}`, false);
     w.dataLayer = w.dataLayer || [];
@@ -61,7 +62,7 @@ export function createMeasurementController(windowObject: Window, policy: Measur
     w.gtag("set", "ads_data_redaction", true);
     w.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     w.gtag("js", new Date());
-    w.gtag("config", policy.analyticsId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: w.location.origin + w.location.pathname, page_referrer: "", page_title: "YouDent" });
+    w.gtag("config", policy.analyticsId, { send_page_view: false, cookie_expires: 15552000, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: w.location.origin + w.location.pathname, page_referrer: "", page_title: "YouDent" });
     const script = w.document.createElement("script");
     script.id = "youdent-ga4"; script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${policy.analyticsId}`;
@@ -74,7 +75,7 @@ export function createMeasurementController(windowObject: Window, policy: Measur
     if (!w.document.getElementById(script.id)) w.document.head.appendChild(script);
   }
   function track(name: string, values: Record<string, unknown>) {
-    if (!policy.enabled || !policy.noticeReady || !state.analytics || !eventNames.has(name)) return;
+    if (!policy.enabled || !policy.noticeReady || !policy.analyticsReady || !state.analytics || !eventNames.has(name)) return;
     const params: Record<string, string | number> = {};
     if (typeof values.placement === "string") params.placement = placements.has(values.placement) ? values.placement : "other";
     if (values.cta_type === "appointment" || values.cta_type === "contact") params.cta_type = values.cta_type;
@@ -103,7 +104,7 @@ export function createMeasurementController(windowObject: Window, policy: Measur
       if (started) return;
       started = true; captureCampaign();
       const stored = policy.noticeReady ? read(consentKey) : null;
-      if (stored?.version === policy.noticeVersion && typeof stored.analytics === "boolean" && typeof stored.attribution === "boolean") notify({ analytics: stored.analytics, attribution: stored.attribution, decided: true, available: true });
+      if (stored?.version === policy.noticeVersion && stored.expiresAt > Date.now() && typeof stored.analytics === "boolean" && typeof stored.attribution === "boolean") notify({ analytics: policy.analyticsReady && stored.analytics, attribution: stored.attribution, decided: true, available: true });
       if (!state.analytics) clearLegacyCookies();
       persistCampaign(); loadAnalytics();
       w.document.addEventListener("click", click);
@@ -113,8 +114,8 @@ export function createMeasurementController(windowObject: Window, policy: Measur
     choose(choice: PrivacyChoice) {
       if (!policy.noticeReady) return;
       const revoke = state.analytics && !choice.analytics;
-      notify({ analytics: !!choice.analytics, attribution: !!choice.attribution, decided: true, available: true });
-      save(consentKey, { analytics: state.analytics, attribution: state.attribution, version: policy.noticeVersion, updatedAt: new Date().toISOString() });
+      notify({ analytics: policy.analyticsReady && !!choice.analytics, attribution: !!choice.attribution, decided: true, available: true });
+      save(consentKey, { analytics: state.analytics, attribution: state.attribution, version: policy.noticeVersion, updatedAt: new Date().toISOString(), expiresAt: Date.now() + preferenceRetention });
       persistCampaign();
       if (revoke) {
         Reflect.set(w, `ga-disable-${policy.analyticsId}`, true);
