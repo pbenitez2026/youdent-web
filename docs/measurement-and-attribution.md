@@ -28,7 +28,7 @@ Un CTA de valoración genera únicamente `whatsapp_click` con `cta_type=appointm
 
 ## Atribución futura
 
-Los parámetros presentes en la URL se conservan primero solo en memoria. Con una finalidad validada y permiso de atribución, se preservan primer y último origen hasta 30 días en almacenamiento propio. Se aceptan UTM de origen/medio/campaña/id/contenido y GCLID/GBRAID/WBRAID con formato restringido; no se recoge `utm_term`. No se mandan estos identificadores a Google desde los eventos. Sin permiso, no existe persistencia entre sesiones y la atribución puede perderse al abandonar la página.
+Los parámetros presentes en la URL se conservan primero solo en memoria. Con una finalidad validada y permiso de atribución, se preservan primer y último origen hasta 30 días en almacenamiento propio. Se aceptan UTM de origen/medio/campaña/id/contenido y GCLID/GBRAID/WBRAID con longitud limitada y sin caracteres de control; los nombres UTM admiten espacios y acentos y los identificadores de clic conservan un formato estricto. No se recoge `utm_term`. No se mandan estos identificadores a Google desde los eventos. Sin permiso, no existe persistencia entre sesiones y la atribución puede perderse al abandonar la página.
 
 La API interna `getAttribution()` prepara el contexto para una integración posterior. Actualmente no se añade un identificador al mensaje de WhatsApp, no se modifica el sistema de agenda y no hay un enlace automático entre clic y conversación.
 
