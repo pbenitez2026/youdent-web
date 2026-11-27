@@ -38,7 +38,17 @@ export function PrivacyControls({ enabled }: { enabled: boolean }) {
     if (result?.reload) window.location.reload();
   }
   return <>
-    {state.available && !state.decided && !open && <aside className="privacy-banner" aria-label="Preferencias de privacidad"><p>Tu privacidad: con tu permiso utilizamos Google Analytics para medir visitas, origen e interacciones. También puedes permitir guardar el origen de campaña en este navegador durante 30 días. <a href="/aviso-de-privacidad">Aviso de privacidad</a></p><div><button onClick={() => choose(false, false)}>Solo necesarias</button><button onClick={() => setOpen(true)}>Configurar</button><button onClick={() => choose(true, true)}>Aceptar opcionales</button></div></aside>}
+    {state.available && !state.decided && !open && <aside className="privacy-banner" aria-labelledby="cookie-bar-title">
+      <div className="privacy-banner-copy">
+        <h2 id="cookie-bar-title">Tu privacidad importa</h2>
+        <p>Usamos cookies opcionales para entender cómo se utiliza nuestro sitio y mejorar tu experiencia. Tú decides cuáles permitir. <a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
+      </div>
+      <div className="privacy-banner-actions" role="group" aria-label="Opciones de privacidad">
+        <button type="button" onClick={() => choose(false, false)}>Solo necesarias</button>
+        <button type="button" onClick={() => setOpen(true)}>Personalizar</button>
+        <button type="button" onClick={() => choose(true, true)}>Aceptar</button>
+      </div>
+    </aside>}
     <dialog ref={dialog} className="privacy-dialog" aria-labelledby="privacy-title" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
       <h2 id="privacy-title">Tu privacidad</h2>
       <p>Puedes cambiar tu elección en cualquier momento. <a href="/aviso-de-privacidad">Consultar el aviso de privacidad</a></p>
