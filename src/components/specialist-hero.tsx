@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { ArrowDown, ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { heroSpecialists } from "@/lib/hero-specialists";
@@ -8,7 +8,7 @@ import { clinic } from "@/lib/clinic";
 import { ContactLink } from "./contact";
 import styles from "./specialist-hero.module.css";
 
-const DWELL = 6800;
+const DWELL = 6200;
 const COUNT = heroSpecialists.length;
 const serverFalse = () => false;
 const subscribeMotion = (notify: () => void) => {
@@ -27,6 +27,8 @@ export function SpecialistHero() {
   const [scene, setScene] = useState({ active: 0, previous: -1, revision: 0 });
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
+  const [warmNext, setWarmNext] = useState(-1);
+  const [readyPhoto, setReadyPhoto] = useState(-1);
   const [pending, setPending] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [readRevision, setReadRevision] = useState(0);
@@ -55,6 +57,7 @@ export function SpecialistHero() {
 
   function photoLoaded(index: number) {
     loaded.current.add(index);
+    setReadyPhoto(index);
     const request = requested.current;
     if (request?.index === index) commit(index, request.manual);
   }
@@ -72,6 +75,12 @@ export function SpecialistHero() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!inView || reduced || readyPhoto !== scene.active) return;
+    const timer = window.setTimeout(() => setWarmNext(scene.active), 1500);
+    return () => window.clearTimeout(timer);
+  }, [inView, reduced, readyPhoto, scene.active]);
 
   function giveReadingTime() { setReadRevision(previous => previous + 1); }
 
@@ -95,14 +104,13 @@ export function SpecialistHero() {
       {heroSpecialists.map((person, index) => {
         const active = index === scene.active;
         const previous = index === scene.previous && !active;
-        const shouldLoad = active || previous || index === (scene.active + 1) % COUNT || index === pending;
-        const mobile = getImageProps({ src: `/media/especialista-${person.image}.webp`, alt: "", width: 600, height: 750, sizes: "100vw", quality: 85 });
+        const shouldLoad = active || previous || (warmNext === scene.active && index === (scene.active + 1) % COUNT) || index === pending;
         return <div key={person.id} style={{ "--hero-tone": person.tone } as CSSProperties} className={`${styles.photo} ${active ? styles.photoActive : ""} ${previous ? styles.photoPrevious : ""}`}>
-          {shouldLoad && <picture>
-            <source media="(max-width: 700px)" srcSet={mobile.props.srcSet} sizes="100vw"/>
-            <Image src={`/media/hero-especialista-${person.image}.webp`} alt="" fill
+          {shouldLoad && <picture style={{ position: "absolute", inset: 0 }}>
+            <source media="(max-width: 700px)" srcSet={`/media/hero-20261126/especialista-${person.image}.webp`}/>
+            <Image src={`/media/hero-20261126/hero-especialista-${person.image}.webp`} alt="" fill unoptimized decoding={active ? "sync" : "async"}
               sizes="100vw" quality={85}
-              loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"}
+              loading={active || index === pending ? "eager" : "lazy"} fetchPriority={active || index === pending ? "high" : "low"}
               className={styles.portrait} onLoad={() => photoLoaded(index)}/>
           </picture>}
           <div className={styles.lightVeil}/>
@@ -148,7 +156,7 @@ export function SpecialistHero() {
           aria-pressed={paused || reduced} className={styles.pause}>{paused || reduced ? <Play size={16}/> : <Pause size={16}/>}</button>
         <button type="button" onClick={() => choose(scene.active + 1)} aria-label="Especialista siguiente"><ChevronRight size={19}/></button>
       </div>
-      <a href={clinic.maps} target="_blank" rel="noopener noreferrer" className={styles.reputation} aria-label="4.9 de 5 en Google. Ver reseñas">
+      <a href={clinic.maps} target="_blank" rel="noopener noreferrer" className={styles.reputation} data-measure="reviews" data-placement="hero_reputation" aria-label="4.9 de 5 en Google. Ver reseñas">
         <strong>4.9</strong><span className={styles.ratingDetail}><span className={styles.stars} aria-hidden="true">{[0,1,2,3,4].map(index => <Star key={index} size={12} fill="currentColor" strokeWidth={0}/>)}</span><span>en Google</span></span>
       </a>
     </div>

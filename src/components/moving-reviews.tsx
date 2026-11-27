@@ -16,27 +16,33 @@ export function MovingReviews() {
   const reduced = useSyncExternalStore(subscribe, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);
   useEffect(() => {
     if (paused || interacting || manualHold || reduced) return;
-    let frame = 0, last = 0, visible = true;
+    let frame = 0, last = 0, visible = false, position = 0, width = 0, speed = 22;
     const element = viewport.current;
     const original = group.current;
     if (!element || !original) return;
-    let position = element.scrollLeft;
-    let speed = Number.parseFloat(getComputedStyle(element).getPropertyValue("--review-speed")) || 22;
-    const updateSpeed = () => { speed = Number.parseFloat(getComputedStyle(element).getPropertyValue("--review-speed")) || 22; };
-    window.addEventListener("resize", updateSpeed, { passive: true });
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; last = 0; });
-    observer.observe(element);
+    const measure = () => {
+      width = original.offsetWidth;
+      speed = Number.parseFloat(getComputedStyle(element).getPropertyValue("--review-speed")) || 22;
+    };
     const animate = (time: number) => {
-      if (visible && !document.hidden) {
-        const delta = last ? Math.min(time - last, 48) : 0;
-        position += delta * speed / 1000;
-        if (position >= original.offsetWidth) position -= original.offsetWidth;
-        element.scrollLeft = position;
-      }
+      if (!visible || document.hidden) { frame = 0; return; }
+      const delta = last ? Math.min(time - last, 48) : 0;
+      position += delta * speed / 1000;
+      if (width && position >= width) position -= width;
+      element.scrollLeft = position;
       last = time; frame = requestAnimationFrame(animate);
     };
-    frame = requestAnimationFrame(animate);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", updateSpeed); };
+    const sync = () => {
+      cancelAnimationFrame(frame); frame = 0; last = 0;
+      if (visible && !document.hidden) { measure(); position = element.scrollLeft; frame = requestAnimationFrame(animate); }
+    };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+    observer.observe(element);
+    const resize = new ResizeObserver(() => { if (visible) measure(); });
+    resize.observe(original);
+    window.addEventListener("resize", sync, { passive: true });
+    document.addEventListener("visibilitychange", sync);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); resize.disconnect(); window.removeEventListener("resize", sync); document.removeEventListener("visibilitychange", sync); };
   }, [paused, interacting, manualHold, reduced]);
   useEffect(() => () => { if (resume.current !== null) window.clearTimeout(resume.current); }, []);
   function readingPause() { setManualHold(true); if (resume.current !== null) window.clearTimeout(resume.current); resume.current = window.setTimeout(() => setManualHold(false), 4500); }
