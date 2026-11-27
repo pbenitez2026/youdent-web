@@ -1,7 +1,7 @@
-// Enable only alongside a reviewed, published privacy notice and verified tag settings.
+// Notice published. Analytics remains blocked until automatic collection is reviewed in GA4.
 export const privacyPolicy = {
-  noticeReady: false,
+  noticeReady: true,
   tagSettingsReviewed: false,
-  noticeVersion: "pending-20261126",
+  noticeVersion: "integral-v1-20261126",
   analyticsId: "G-X8S6RBBDXB",
 } as const;

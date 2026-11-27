@@ -2,7 +2,7 @@
 
 ## Estado de publicación
 
-GA4 conserva `G-X8S6RBBDXB`. No se instala GTM ni se crea una etiqueta Ads. Meta no se carga. El aviso legal y la revisión de ajustes automáticos de GA4 siguen pendientes: `noticeReady` y `tagSettingsReviewed` permanecen en `false` en `src/lib/privacy-config.ts`. Por tanto, no se cargan etiquetas, no se envían eventos y no se persiste atribución de campañas, aunque exista un consentimiento antiguo en el navegador. La ruta `/aviso-de-privacidad` identifica claramente ese estado; no contiene un aviso legal ficticio.
+El aviso integral está publicado en `/aviso-de-privacidad`, versión institucional 1.0 del 26 de noviembre de 2026. `noticeReady=true`; las preferencias permiten aceptar y retirar atribución propia de 30 días y recordar la elección hasta 180 días. GA4 conserva `G-X8S6RBBDXB`, con `tagSettingsReviewed=false`: no se carga ni envía eventos mientras su configuración de cuenta mantenga medición automática de enlaces/formularios y datos proporcionados por usuarios. La responsable indicó que no puede modificar esos ajustes ahora. Meta y Google Ads permanecen desactivados; no se instala GTM.
 
 El mapa externo solo se carga cuando el visitante lo solicita. Los videos solo cargan al reproducirlos.
 
@@ -22,7 +22,7 @@ Un CTA de valoración genera únicamente `whatsapp_click` con `cta_type=appointm
 
 1. Incorporar el aviso validado y sus finalidades reales, responsables, proveedores, derechos y contacto, con revisión jurídica.
 2. Acceder a GA4 y revisar Enhanced Measurement. Desactivar la recopilación automática de clics salientes/formularios y cualquier captura de URL que pudiera incluir mensajes de WhatsApp o información sensible. No asumir que `send_page_view=false` desactiva todas las mediciones automáticas.
-3. Verificar la configuración dentro de la cuenta; solo entonces actualizar ambos bloqueos y `noticeVersion` en código.
+3. Desactivar Medición mejorada y las funciones de datos proporcionados por usuarios en la cuenta; verificar su configuración efectiva. Solo entonces activar `tagSettingsReviewed`, mantener el consentimiento previo y probar recepción con Tag Assistant y DebugView. La publicación del aviso no depende de este ajuste.
 4. Probar desde Tag Assistant: sesión limpia sin etiquetas antes de aceptar; rechazo sin etiquetas; aceptación de analítica con una sola etiqueta/configuración; un clic, un evento; revocación, eliminación de cookies de medición y recarga bloqueada. Publicidad, Google Signals y personalización siguen denegados.
 5. En GA4 DebugView comprobar recepción, parámetros, ausencia de duplicados y de datos sensibles. Esta implementación no implica acceso ni verificación de DebugView, objetivos de Ads, atribución comercial ni recepción efectiva en cuentas. Los ensayos automatizados usan un script Google simulado sin enviar datos a la propiedad.
 
