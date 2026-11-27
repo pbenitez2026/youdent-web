@@ -31,7 +31,14 @@ export function createMeasurementController(windowObject: Window, policy: Measur
     const touch: Record<string, string> = {};
     for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "gclid", "gbraid", "wbraid"]) {
       const value = query.get(key);
-      if (value && /^[A-Za-z0-9._~-]{1,256}$/.test(value)) touch[key] = value;
+      if (!value) continue;
+      // UTM campaign names may legitimately contain spaces and accented letters.
+      // They remain first-party only; click identifiers keep their strict format.
+      const normalized = value.normalize("NFC");
+      const valid = ["gclid", "gbraid", "wbraid"].includes(key)
+        ? /^[A-Za-z0-9._~-]{1,512}$/.test(normalized)
+        : normalized.length <= 256 && !/[\u0000-\u001f\u007f]/.test(normalized);
+      if (valid) touch[key] = normalized;
     }
     if (!Object.keys(touch).length) return;
     campaign = { first: touch, last: touch, expires: Date.now() + retention };
