@@ -1,0 +1,16 @@
+.privacy-settings-link{font:inherit;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+.privacy-dialog{margin:auto;width:min(560px,calc(100% - 32px));max-height:85svh;padding:32px;border:1px solid #d9d4df;border-radius:18px;background:#fff;color:#17263a;box-shadow:0 25px 100px #08193d35}
+.privacy-dialog::backdrop{background:#0a17265c;backdrop-filter:blur(4px)}
+.privacy-dialog h2{font-size:30px;line-height:1.2;letter-spacing:-.035em;margin:0 0 20px}
+.privacy-dialog p{font-size:14px;line-height:1.75}.privacy-dialog p a{text-decoration:underline}
+.privacy-dialog label{display:flex;gap:14px;padding:19px 0;border-bottom:1px solid #e7e3eb;align-items:flex-start;font-size:14px}
+.privacy-dialog input{width:20px;height:20px;accent-color:#623b78;flex:none;margin-top:3px}
+.privacy-dialog strong,.privacy-dialog small{display:block}.privacy-dialog small{font-size:13px;line-height:1.6;color:#5a5663;margin-top:5px}
+.privacy-dialog .privacy-note{font-size:12px;color:#605b68;margin-top:20px}
+.privacy-actions,.privacy-banner>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.privacy-actions button,.privacy-banner button{padding:11px 17px;border-radius:999px;border:1px solid #a19aa9;background:#fff;color:#17263a;font-size:13px;min-height:44px}
+.privacy-banner{position:fixed;z-index:1000;bottom:20px;left:20px;width:min(650px,calc(100% - 40px));padding:24px;border:1px solid #cbc3d2;border-radius:18px;background:#fff;color:#17263a;box-shadow:0 15px 60px #08193d2b}
+.privacy-banner p{font-size:14px;line-height:1.7}.privacy-banner a{text-decoration:underline}
+.privacy-page{width:min(780px,calc(100% - 40px));margin:70px auto;padding-bottom:70px}.privacy-page h1{font-size:clamp(34px,6vw,52px);line-height:1.15;letter-spacing:-.04em;margin:45px 0 25px}.privacy-page p{font-size:16px;line-height:1.85;margin:20px 0}.privacy-page a{text-decoration:underline;text-underline-offset:4px}
+.map-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;background:#e9edf1;color:#17263a;text-align:center}.map-placeholder p{max-width:290px;font-size:14px;line-height:1.8}.map-placeholder button{min-height:48px;padding:12px 22px;border:1px solid #727b86;border-radius:999px;background:#fff;color:#17263a;font-size:14px}
+@media(max-width:600px){.privacy-dialog{padding:25px}.privacy-page{margin-top:35px}.privacy-dialog h2{font-size:28px}}

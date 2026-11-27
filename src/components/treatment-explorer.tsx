@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { emitTreatmentSelection } from "@/lib/interaction-events";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { useRef, useState } from "react";
 import { ProcedureExperience } from "./procedure-experience";
@@ -8,12 +9,13 @@ import { clinicalProcedures } from "@/lib/clinical-procedures";
 import { treatments } from "@/lib/content";
 import { whatsappUrl } from "@/lib/clinic";
 import { ContactLink } from "./contact";
+import styles from "./patient-experience.module.css";
 
 export function TreatmentExplorer() {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const treatment = treatments[active];
-  function select(index: number, focus = false) { setActive(index); if (focus) refs.current[index]?.focus(); }
+  function select(index: number, focus = false) { if (index !== active) emitTreatmentSelection(index); setActive(index); if (focus) refs.current[index]?.focus(); }
   return <>
     <div className="treatment-explorer">
       <div className="treatment-tabs" role="tablist" aria-label="Explorar tratamientos" aria-orientation="horizontal">
@@ -33,7 +35,8 @@ export function TreatmentExplorer() {
           <p className="eyebrow">{treatment.category}</p>
           <h3>{treatment.title}</h3>
           <p>{treatment.description}</p>
-          <div className="expectation"><Plus size={16} aria-hidden="true"/><div><h4>¿Qué puedes esperar?</h4><p>{treatment.expectation}</p></div></div>
+          <dl className={styles.treatmentAssessment}><dt>Qué se tiene en cuenta</dt><dd>{treatment.assessment}</dd></dl>
+          <div className="expectation"><Plus size={16} aria-hidden="true"/><div><h4>En tu valoración</h4><p>{treatment.expectation}</p></div></div>
           {treatment.specialist && <p className="specialist-line">{treatment.specialist}</p>}
           <ContactLink intent={treatment.id} placement="treatment" className="button button-glass">{treatment.cta}</ContactLink>
         </div>

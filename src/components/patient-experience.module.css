@@ -1,0 +1,75 @@
+.film { position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;background:#20242a; }
+.filmSequence{width:100%;min-width:0;color:inherit}
+.filmSequence .film{height:auto;border-radius:14px}
+.filmReading{padding-top:16px;min-height:66px}
+.filmProgress{display:flex;gap:5px;margin-bottom:12px}
+.filmProgress span{height:2px;flex:1;background:currentColor;opacity:.16;transition:opacity .3s ease}
+.filmProgress span[data-current=true]{opacity:1}.filmProgress span[data-passed=true]{opacity:.45}
+.filmReading p{display:flex;gap:15px;align-items:baseline;margin:0;font-size:12px;line-height:1.6}
+.filmReading p>span{font-size:10px;letter-spacing:.035em;opacity:.7;flex:none}
+.filmReading strong{font-weight:500}
+.filmPlay small{font-size:10px;white-space:nowrap;opacity:.8;padding-left:9px;border-left:1px solid #ffffff50}
+.filmPoster,.film>video { width:100%;height:100%;object-fit:cover;object-position:center; }
+.film>video { display:block; }
+.filmPlay { position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:12px;max-width:calc(100% - 48px);padding:14px 20px;border-radius:999px;color:#fff;background:#19222e9c;border:1px solid #ffffff5c;backdrop-filter:blur(14px);box-shadow:0 4px 24px #111c291c;font-size:13px;line-height:1.5;min-height:48px;transition:background .2s ease,transform .2s ease; }
+.filmPlay:hover { background:#162b40df;transform:translateY(-2px); }
+.filmPlay:focus-visible,.scannerViews button:focus-visible { outline:2px solid #8fe1dc;outline-offset:5px; }
+.filmPlay svg { flex:none;width:18px;height:18px; }
+.consultationVisual { min-width:0;align-self:stretch; }
+.consultationVisual .film { height:auto;border-radius:16px; }
+.consultationVisual figcaption { margin-top:12px;font-size:11px;line-height:1.6;color:#63636b; }
+.consultationNote { max-width:440px;font-size:13px;line-height:1.8;margin:22px 0 0;color:#59535c; }
+.scanner { color:#f6f1e8; }
+.scannerEyebrow { color:#d7ccdf;font-size:11px;font-weight:550;line-height:1.6;letter-spacing:.045em;margin-bottom:20px; }
+.scannerHeading { display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:8%;margin-bottom:34px; }
+.scannerHeading h2 { max-width:700px;font-size:clamp(40px,4.8vw,64px);line-height:1.08; }
+.scannerHeading h2 em { display:block;font-family:var(--font-newsreader),Georgia,serif;font-weight:450;color:#dfd0b8;font-size:1.13em;letter-spacing:-.045em; }
+.scannerHeading>p { font-size:14px;line-height:1.9;color:#e1d9e5;max-width:380px;margin-bottom:7px; }
+.scannerLayout { display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:6%;align-items:center; }
+.scannerFigure { min-width:0; }
+.scannerViews { display:flex;gap:28px;align-items:center;margin-bottom:18px; }
+.scannerViews button { display:flex;align-items:center;justify-content:space-between;gap:18px;background:none;padding:12px 0;border-bottom:1px solid #ffffff35;color:#d5cddd;font-size:13px;min-height:46px;transition:color .3s ease,border-color .3s ease; }
+.scannerViews button[aria-pressed=true] { color:#b5eeeb;border-color:#9cdbd7; }
+.scannerViews button>svg { transition:transform .3s ease; }.scannerViews button:hover>svg { transform:translate(2px,-2px); }
+.scannerFrame { aspect-ratio:1.2;max-height:590px;overflow:hidden;border-radius:14px;box-shadow:0 28px 65px #10162235; }
+.scannerFrame .film { animation:frame-in .5s ease both; }
+.modelFilm .filmPoster,.modelFilm>video { object-position:50% 23%; }
+.scanFilm .filmPoster,.scanFilm>video { object-position:50% 45%; }
+.scannerFigure figcaption { color:#d1c6d7;font-size:11px;line-height:1.6;margin-top:13px; }
+.detailEyebrow { color:#ade6e3;font-size:11px;letter-spacing:.06em;margin-bottom:16px; }
+.scannerUse h3 { font-size:clamp(23px,2.6vw,34px);font-weight:450;line-height:1.25;letter-spacing:-.035em;max-width:350px; }
+.scannerUse p:not(.detailEyebrow) { color:#dfd6e5;font-size:14px;line-height:1.85;margin-top:17px; }
+.digitalUses { border-top:1px solid #ffffff25;margin-top:28px;padding-top:24px; }
+.digitalUses h4 { color:#fbf5ed;font-size:14px;font-weight:600;line-height:1.5; }
+.digitalUses small { display:block;font-size:12px;color:#c4b9ce;line-height:1.8;margin-top:16px; }
+.scannerUse>a { margin-top:25px;max-width:100%;font-size:13px; }
+.viewCopy { animation:frame-in .4s ease both; }
+.practice { margin-top:58px;padding-top:42px;border-top:1px solid #2f29421a;display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:8%;align-items:center; }
+.practice h3 { font-size:clamp(30px,3.5vw,43px);font-weight:450;line-height:1.16;letter-spacing:-.04em;max-width:390px; }
+.practice h3 em { font-family:var(--font-newsreader),Georgia,serif;font-weight:450;color:#6b5274; }
+.practiceCopy>p:not(:first-child) { font-size:14px;line-height:1.9;color:#57515c;margin-top:21px;max-width:420px; }
+.practiceCredit { margin-top:24px;line-height:1.8; }
+.practiceCredit strong { font-size:13px;font-weight:600;display:block; }.practiceCredit span { color:#615c67;font-size:12px; }
+.practiceVisual { min-width:0;width:100%;max-width:430px;justify-self:end; }.practiceVisual .film { height:auto;border-radius:14px; }
+.practiceVisual .filmPoster,.practiceVisual video { object-position:center 35%; }
+.practiceVisual figcaption { font-size:11px;line-height:1.6;color:#6a616e;margin-top:12px; }
+.treatmentAssessment { margin:21px 0 0;padding:0 0 18px;border-bottom:1px solid #2a1f3b17; }
+.treatmentAssessment dt { font-size:11px;color:#62586c;margin-bottom:8px; }.treatmentAssessment dd { margin:0;font-size:12px;line-height:1.8;color:#35313e; }
+@keyframes frame-in { from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none} }
+@media(min-width:1100px) { .scannerHeading h2{font-size:clamp(38px,3.9vw,53px)}.practice{margin-top:48px;padding-top:35px}.practice h3{font-size:36px} }
+@media(max-width:1000px) { .scannerLayout{gap:5%;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr)}.scannerHeading{gap:5%;grid-template-columns:1.2fr 1fr}.scannerHeading h2{font-size:43px}.practice{gap:5%} }
+@media(max-width:800px) { .scannerHeading{display:block;margin-bottom:24px}.scannerHeading h2{font-size:clamp(37px,8.5vw,53px);max-width:550px}.scannerHeading>p{margin-top:23px;max-width:520px;font-size:14px}.scannerLayout{display:flex;flex-direction:column;gap:29px;align-items:stretch}.scannerFrame{aspect-ratio:1.14;max-height:600px}.scannerViews{gap:22px;margin-bottom:17px}.scannerViews button{font-size:12px;gap:13px}.scannerUse h3{font-size:28px;max-width:450px}.scannerUse p:not(.detailEyebrow){max-width:530px}.digitalUses{margin-top:23px;padding-top:20px}.digitalUses small{font-size:12px}.consultationVisual{width:100%;max-width:560px}.consultationVisual .film{max-height:600px}.consultationNote{font-size:13px;max-width:520px}.practice{display:flex;flex-direction:column;align-items:stretch;gap:26px;margin-top:35px;padding-top:32px}.practice h3{font-size:35px;max-width:420px}.practiceCopy>p:not(:first-child){max-width:520px}.practiceVisual .film{aspect-ratio:1.2;max-height:600px}.practiceCredit{margin-top:20px}.filmPlay{left:18px;bottom:18px;padding:12px 17px;font-size:12px;max-width:calc(100% - 36px)} }
+@media(prefers-reduced-motion:reduce) { .scannerFrame .film,.viewCopy{animation:none}.filmPlay,.scannerViews button>svg{transition:none}.filmPlay:hover,.scannerViews button:hover>svg{transform:none} }
+
+/* On phones the real consultation appears before the detailed steps. */
+.consultationIntro>p:last-child{font-size:14px;line-height:1.85;color:#5b5461;max-width:430px;margin-top:22px}
+.consultationDetails>a{margin-top:25px}
+@media(max-width:800px){.consultationGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.consultationCopy{display:contents}.consultationIntro{order:0}.consultationVisual{order:1}.consultationDetails{order:2}.consultationIntro>p:last-child{max-width:530px}.consultationDetails>ol{margin-top:0}}
+
+@media(max-width:800px){:global(.site-flow) .consultationGrid:global(.visit-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:28px}}
+
+.practiceCopy>a{margin-top:24px}
+.practiceCopy .practiceCredit+p{margin-top:0}
+.scannerFigure .filmReading{color:#e2d8e4}
+@media(max-width:800px){.consultationVisual .film,.practiceVisual .film{max-height:none}.practiceVisual{max-width:520px}.filmReading{min-height:70px}.filmReading p{gap:12px}.filmReading strong{font-size:12px}.filmPlay{gap:10px}}
+@media(prefers-reduced-motion:reduce){.filmProgress span{transition:none}}
