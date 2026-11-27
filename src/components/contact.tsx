@@ -12,7 +12,7 @@ export function WhatsAppIcon({ className = "" }: { className?: string }) {
 export function ContactLink({ intent = "valoracion", placement, children, className = "button button-primary", icon = true, label }: {
   intent?: ContactIntent; placement: string; children?: ReactNode; className?: string; icon?: boolean; label?: string;
 }) {
-  return <a href={whatsappUrl(intent)} className={className} target="_blank" rel="noopener noreferrer" aria-label={label} data-contact={placement}>
+  return <a href={whatsappUrl(intent)} className={className} target="_blank" rel="noopener noreferrer" aria-label={label} data-contact={placement} data-contact-intent={intent}>
     {children ?? "Agendar una valoración"}{icon && <ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true"/>}
   </a>;
 }
