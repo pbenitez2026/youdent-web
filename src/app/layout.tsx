@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {type:"website",locale:"es_MX",url:"/",siteName:clinic.name,title:"YouDent | Especialistas en Del Valle Sur, CDMX",description:"Odontología integral, un equipo de especialistas y tecnología que puedes conocer. Del Valle Sur, CDMX.",images:[{url:"/og-youdent.png",width:1200,height:630,alt:"Equipo de YouDent en su consultorio de Del Valle Sur"}]},
   twitter: {card:"summary_large_image",title:"YouDent | Odontología integral en Del Valle Sur",images:["/og-youdent.png"]},
   applicationName: clinic.name,
-  other: { "youdent-privacy-status": "notice-published-tags-blocked", "youdent-release": process.env.VERCEL_GIT_COMMIT_SHA || (production ? "production" : "local-preview") },
+  other: { "youdent-privacy-status": "notice-published-consent-managed", "youdent-release": process.env.VERCEL_GIT_COMMIT_SHA || (production ? "production" : "local-preview") },
   icons: {
     icon: [
       {url:"/favicon.ico?v=youdent-20261112",type:"image/x-icon",sizes:"16x16 32x32 48x48 64x64"},

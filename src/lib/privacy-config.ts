@@ -1,7 +1,6 @@
-// Notice published. Analytics remains blocked until automatic collection is reviewed in GA4.
+// GA4 is enabled only after the visitor grants analytics consent.
 export const privacyPolicy = {
   noticeReady: true,
-  tagSettingsReviewed: false,
-  noticeVersion: "integral-v1-20261126",
+  noticeVersion: "integral-v1-analytics-20261126",
   analyticsId: "G-X8S6RBBDXB",
 } as const;
