@@ -8,8 +8,8 @@ const preferenceRetention = 180 * 24 * 60 * 60 * 1000;
 const eventNames = new Set(["whatsapp_click", "maps_click", "reviews_click", "phone_click", "treatment_select", "navigation_click"]);
 const treatmentIds = ["ortodoncia", "endodoncia", "implantes", "periodoncia", "cirugia", "restauraciones"];
 const intents = new Set(["valoracion", "equipo", "escaneo", ...treatmentIds]);
-const sectionIds = new Set(["inicio", "tratamientos", "experiencia", "nosotros", "escaneo-3d", "equipo", "resenas", "ubicacion"]);
-const placements = new Set(["hero", "navigation", "mobile_navigation", "floating", "first_visit", "technology", "team", "team_specialist", "treatment", "location", "closing", "hero_reputation", "reviews_score", "reviews_link", "map_route", "other"]);
+const sectionIds = new Set(["inicio", "tratamientos", "experiencia", "nosotros", "escaneo-3d", "equipo", "resenas", "ubicacion", "servicios", "valoracion", "beneficio"]);
+const placements = new Set(["hero", "navigation", "mobile_navigation", "floating", "first_visit", "technology", "team", "team_specialist", "treatment", "location", "closing", "hero_reputation", "reviews_score", "reviews_link", "map_route", "campaign_header", "campaign_hero", "campaign_clinical", "campaign_benefit", "campaign_credit", "campaign_close", "other"]);
 
 export function createMeasurementController(windowObject: Window, policy: MeasurementPolicy) {
   const w = windowObject as TagWindow;
